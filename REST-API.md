@@ -264,7 +264,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- **해당 월의 예산이 존재하지 않음**
+- **`사용자`가 지정한 `해당 월`의 예산이 없음**
 
 ```
 HTTP/1.1 404 NOT FOUND
