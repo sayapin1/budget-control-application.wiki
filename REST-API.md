@@ -1,7 +1,7 @@
 # API 목록
 
 |   Title   | Method  | Path                       | Authorization |
-|:---------:|:-------:|----------------------------|:-------------:|
+|:---------:|:-------:|:--------------------------:|:-------------:|
 | 사용자 회원가입  | `POST`  | `/auth/sign-up`           |       X       |
 |  사용자 로그인  | `POST`  | `/auth/sign-in`              |       X       |
 | 예산 확인 |  `GET`  | `/budget/setting`                   |       O       |
@@ -81,7 +81,7 @@ POST /auth/sign-up
 ### Request Body
 
 | Name            |  Type  | Description | Required |
-|-----------------|:------:|-------------|:--------:|
+|:---------------:|:------:|:-----------:|:--------:|
 | username        | string | 사용자 ID      |    O     |
 | password        | string | 사용자 비밀번호    |    O     |
 | confirmPassword | string | 사용자 비밀번호 확인 |    O     |
@@ -176,7 +176,7 @@ POST /auth/sign-in
 ### Request Body
 
 | Name     |  Type  | Description | Required |
-|----------|:------:|-------------|:--------:|
+|:--------:|:------:|:-----------:|:--------:|
 | username | string | 사용자 ID      |    O     |
 | password | string | 사용자 비밀번호    |    O     |
 
@@ -237,7 +237,7 @@ GET /budget/setting
 ### Query Parameters
 
 | Name      | Description | Required |
-|-----------|-------------|:--------:|
+|:---------:|:-----------:|:--------:|
 | year   |    연도        |    O     |
 | month      | 월      |    O     |
 
@@ -290,14 +290,14 @@ POST /budget/setting
 ### Query Parameters
 
 | Name      | Description | Required |
-|-----------|-------------|:--------:|
+|:---------:|:-----------:|:--------:|
 | year   |    연도        |    O     |
 | month      | 월      |    O     |
 
 ### Request Body
 
 | Name     |  Type  | Description | Required |
-|----------|:------:|-------------|:--------:|
+|:--------:|:------:|:-----------:|:--------:|
 | 카테고리명 | number | 해당 카테고리의 예산 금액     |    O     |
 
 ### Success Response
@@ -325,7 +325,7 @@ POST /budget/setting/:budgetId
 ### Request Body
 
 | Name     |  Type  | Description | Required |
-|----------|:------:|-------------|:--------:|
+|:--------:|:------:|:-----------:|:--------:|
 | 카테고리명 | number | 해당 카테고리의 예산 금액     |    O     |
 
 ### Success Response
@@ -366,6 +366,12 @@ Content-Type: application/json
 GET /budget/recommendation
 ```
 
+### Request Body
+
+| Name     |  Type  | Description | Required |
+|:--------:|:------:|:-----------:|:--------:|
+| total | number | 총 예산   |    O     |
+
 ### Success Response
 
 ```
@@ -400,7 +406,7 @@ POST /expense/record
 ### Request Body
 
 | Name     |  Type  | Description | Required |
-|----------|:------:|-------------|:--------:|
+|:--------:|:------:|:-----------:|:--------:|
 | spentDate | string | 지출 생성 날짜      |    O     |
 | category | string | 카테고리      |    O     |
 | amount | number | 지출 금액      |    O     |
@@ -431,7 +437,7 @@ PATCH /expense/record/:expenseId
 ### Request Body
 
 | Name     |  Type  | Description | Required |
-|----------|:------:|-------------|:--------:|
+|:--------:|:------:|:-----------:|:--------:|
 | spentDate | string | 지출 생성 날짜      |    X     |
 | category | enum | 카테고리      |    X     |
 | amount | number | 지출 금액      |    X    |
@@ -519,7 +525,7 @@ GET /expense/record
 ### Query Parameters
 
 | Name      | Description | Required |
-|-----------|-------------|:--------:|
+|:---------:|:-----------:|:--------:|
 | start   |    시작 날짜       |    O     |
 | end      | 종료 날짜      |    O     |
 | category      | 카테고리      |    X     |
@@ -713,7 +719,7 @@ GET /expense/statistics
 ### Query Parameters
 
 | Name      | Description | Required |
-|-----------|-------------|:--------:|
+|:---------:|:-----------:|:--------:|
 | type   |    통계 타입(month, day, user)        |    O     |
 
 ### Success Response
@@ -759,4 +765,3 @@ Content-Type: application/json
   "data": "90%"
 }
 ```
-
